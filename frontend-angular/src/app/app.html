@@ -1,0 +1,59 @@
+<div class="app-shell">
+  <nav class="navbar">
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <span>Pokémon Battle Center</span>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/pokedex" routerLinkActive="active">Pokédex</a>
+      <a routerLink="/batalha" routerLinkActive="active">Batalha</a>
+      <a routerLink="/ranking" routerLinkActive="active">Ranking</a>
+    </div>
+    <div class="ws-status" [class.online]="ws.connected()" [title]="ws.connectionError()">
+      {{ ws.connected() ? '● Online' : '○ Offline' }}
+    </div>
+  </nav>
+
+  @if (!ws.connected() && ws.connectionError()) {
+    <div class="alert-offline">{{ ws.connectionError() }}</div>
+  }
+
+  @if (ws.lastBattle(); as battle) {
+    <div class="toast">
+      <strong>Batalha em tempo real!</strong>
+      <span>{{ battle.detalhes }}</span>
+    </div>
+  }
+
+  <main>
+    <router-outlet />
+  </main>
+
+  <aside class="ws-panel">
+    <h3>WebSocket (ws://)</h3>
+    <div class="ws-feed">
+      @for (msg of ws.notifications(); track $index) {
+        <div class="ws-item" [attr.data-type]="msg.type">
+          <small>{{ msg.type }}</small>
+          <span>{{ msg.message || msg.batalha?.detalhes }}</span>
+        </div>
+      } @empty {
+        <p class="ws-empty">Aguardando mensagens...</p>
+      }
+    </div>
+    <div class="ws-send">
+      <input
+        type="text"
+        placeholder="Enviar mensagem ao servidor..."
+        [ngModel]="wsInput()"
+        (ngModelChange)="wsInput.set($event)"
+        (keyup.enter)="enviarWs()"
+      />
+      <button type="button" (click)="enviarWs()">Enviar</button>
+    </div>
+  </aside>
+
+  <footer>
+    <p>Projeto Acadêmico — Servidor SOAP Python (Spyne) + Cliente Java (JAX-WS) + WebSocket</p>
+  </footer>
+</div>

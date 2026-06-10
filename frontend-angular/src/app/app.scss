@@ -1,0 +1,176 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #1a1a2e, #16213e);
+  border-bottom: 3px solid #ffcb05;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #ffcb05;
+}
+
+.logo {
+  font-size: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+
+  a {
+    color: #b8c0e8;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover,
+    &.active {
+      background: rgba(255, 203, 5, 0.15);
+      color: #ffcb05;
+    }
+  }
+}
+
+.ws-status {
+  font-size: 0.85rem;
+  color: #ef5350;
+  font-weight: 600;
+
+  &.online {
+    color: #4caf50;
+  }
+}
+
+.alert-offline {
+  background: #b71c1c;
+  color: #fff;
+  padding: 0.75rem 2rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.toast {
+  background: linear-gradient(90deg, #1b5e20, #2e7d32);
+  color: #fff;
+  padding: 0.75rem 2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  animation: slideDown 0.3s ease;
+
+  strong {
+    color: #ffcb05;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.ws-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 4rem;
+  width: 300px;
+  max-height: 280px;
+  background: #1a1f3a;
+  border: 2px solid #2d3561;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: #ffcb05;
+  }
+}
+
+.ws-feed {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.ws-item {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #2d3561;
+  color: #b8c0e8;
+
+  small {
+    display: block;
+    color: #6b7399;
+    font-size: 0.65rem;
+  }
+}
+
+.ws-empty {
+  color: #6b7399;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.ws-send {
+  display: flex;
+  gap: 0.25rem;
+
+  input {
+    flex: 1;
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #2d3561;
+    background: #0f1225;
+    color: #fff;
+    font-size: 0.75rem;
+  }
+
+  button {
+    padding: 0.4rem 0.6rem;
+    border: none;
+    border-radius: 6px;
+    background: #3d5afe;
+    color: #fff;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: #6b7399;
+  font-size: 0.8rem;
+  border-top: 1px solid #2d3561;
+}

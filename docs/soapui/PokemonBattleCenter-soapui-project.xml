@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="4732697d-f40f-4602-a51e-7a5c06ea5d54" activeEnvironment="Default" name="PokemonBattleCenter" resourceRoot="" soapui-version="5.10.0" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="3bbfb917-8841-4dee-9265-491fc74b8e0b" wsaVersion="NONE" name="Application" type="wsdl" bindingName="{pokemon.battle.center}Application" soapVersion="1_1" anonymous="optional" definition="http://localhost:8000/?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://localhost:8000/?wsdl"><con:part><con:url>http://localhost:8000/?wsdl</con:url><con:content><![CDATA[<wsdl:definitions targetNamespace="pokemon.battle.center" name="Application" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:plink="http://schemas.xmlsoap.org/ws/2003/05/partner-link/" xmlns:wsdlsoap11="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdlsoap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap11enc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap11env="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap12env="http://www.w3.org/2003/05/soap-envelope" xmlns:soap12enc="http://www.w3.org/2003/05/soap-encoding" xmlns:wsa="http://schemas.xmlsoap.org/ws/2003/03/addressing" xmlns:xop="http://www.w3.org/2004/08/xop/include" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="pokemon.battle.center">
+  <wsdl:types>
+    <xs:schema targetNamespace="pokemon.battle.center" elementFormDefault="qualified">
+      <xs:complexType name="BatalhaType">
+        <xs:sequence>
+          <xs:element name="id" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="pokemon1_id" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="pokemon2_id" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="vencedor_id" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="perdedor_id" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="data" type="xs:string" minOccurs="0" nillable="true"/>
+          <xs:element name="detalhes" type="xs:string" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PokemonType">
+        <xs:sequence>
+          <xs:element name="id" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="nome" type="xs:string" minOccurs="0" nillable="true"/>
+          <xs:element name="tipo" type="xs:string" minOccurs="0" nillable="true"/>
+          <xs:element name="hp" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="ataque" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="defesa" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="vitorias" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="derrotas" type="xs:integer" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PokemonTypeArray">
+        <xs:sequence>
+          <xs:element name="PokemonType" type="tns:PokemonType" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="consultarHistoricoBatalhas"/>
+      <xs:complexType name="consultarRanking"/>
+      <xs:complexType name="listarPokemons"/>
+      <xs:complexType name="BatalhaTypeArray">
+        <xs:sequence>
+          <xs:element name="BatalhaType" type="tns:BatalhaType" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="consultarPokemon">
+        <xs:sequence>
+          <xs:element name="pokemon_id" type="xs:integer" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="consultarPokemonPorNome">
+        <xs:sequence>
+          <xs:element name="nome" type="xs:string" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="consultarRankingResponse">
+        <xs:sequence>
+          <xs:element name="consultarRankingResult" type="tns:PokemonTypeArray" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="listarPokemonsResponse">
+        <xs:sequence>
+          <xs:element name="listarPokemonsResult" type="tns:PokemonTypeArray" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="simularBatalha">
+        <xs:sequence>
+          <xs:element name="pokemon1_id" type="xs:integer" minOccurs="0" nillable="true"/>
+          <xs:element name="pokemon2_id" type="xs:integer" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="consultarHistoricoBatalhasResponse">
+        <xs:sequence>
+          <xs:element name="consultarHistoricoBatalhasResult" type="tns:BatalhaTypeArray" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="consultarPokemonPorNomeResponse">
+        <xs:sequence>
+          <xs:element name="consultarPokemonPorNomeResult" type="tns:PokemonTypeArray" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="consultarPokemonResponse">
+        <xs:sequence>
+          <xs:element name="consultarPokemonResult" type="tns:PokemonType" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="simularBatalhaResponse">
+        <xs:sequence>
+          <xs:element name="simularBatalhaResult" type="tns:BatalhaType" minOccurs="0" nillable="true"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="BatalhaType" type="tns:BatalhaType"/>
+      <xs:element name="PokemonType" type="tns:PokemonType"/>
+      <xs:element name="PokemonTypeArray" type="tns:PokemonTypeArray"/>
+      <xs:element name="consultarHistoricoBatalhas" type="tns:consultarHistoricoBatalhas"/>
+      <xs:element name="consultarRanking" type="tns:consultarRanking"/>
+      <xs:element name="listarPokemons" type="tns:listarPokemons"/>
+      <xs:element name="BatalhaTypeArray" type="tns:BatalhaTypeArray"/>
+      <xs:element name="consultarPokemon" type="tns:consultarPokemon"/>
+      <xs:element name="consultarPokemonPorNome" type="tns:consultarPokemonPorNome"/>
+      <xs:element name="consultarRankingResponse" type="tns:consultarRankingResponse"/>
+      <xs:element name="listarPokemonsResponse" type="tns:listarPokemonsResponse"/>
+      <xs:element name="simularBatalha" type="tns:simularBatalha"/>
+      <xs:element name="consultarHistoricoBatalhasResponse" type="tns:consultarHistoricoBatalhasResponse"/>
+      <xs:element name="consultarPokemonPorNomeResponse" type="tns:consultarPokemonPorNomeResponse"/>
+      <xs:element name="consultarPokemonResponse" type="tns:consultarPokemonResponse"/>
+      <xs:element name="simularBatalhaResponse" type="tns:simularBatalhaResponse"/>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="consultarPokemon">
+    <wsdl:part name="consultarPokemon" element="tns:consultarPokemon"/>
+  </wsdl:message>
+  <wsdl:message name="consultarPokemonResponse">
+    <wsdl:part name="consultarPokemonResponse" element="tns:consultarPokemonResponse"/>
+  </wsdl:message>
+  <wsdl:message name="consultarPokemonPorNome">
+    <wsdl:part name="consultarPokemonPorNome" element="tns:consultarPokemonPorNome"/>
+  </wsdl:message>
+  <wsdl:message name="consultarPokemonPorNomeResponse">
+    <wsdl:part name="consultarPokemonPorNomeResponse" element="tns:consultarPokemonPorNomeResponse"/>
+  </wsdl:message>
+  <wsdl:message name="listarPokemons">
+    <wsdl:part name="listarPokemons" element="tns:listarPokemons"/>
+  </wsdl:message>
+  <wsdl:message name="listarPokemonsResponse">
+    <wsdl:part name="listarPokemonsResponse" element="tns:listarPokemonsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="simularBatalha">
+    <wsdl:part name="simularBatalha" element="tns:simularBatalha"/>
+  </wsdl:message>
+  <wsdl:message name="simularBatalhaResponse">
+    <wsdl:part name="simularBatalhaResponse" element="tns:simularBatalhaResponse"/>
+  </wsdl:message>
+  <wsdl:message name="consultarRanking">
+    <wsdl:part name="consultarRanking" element="tns:consultarRanking"/>
+  </wsdl:message>
+  <wsdl:message name="consultarRankingResponse">
+    <wsdl:part name="consultarRankingResponse" element="tns:consultarRankingResponse"/>
+  </wsdl:message>
+  <wsdl:message name="consultarHistoricoBatalhas">
+    <wsdl:part name="consultarHistoricoBatalhas" element="tns:consultarHistoricoBatalhas"/>
+  </wsdl:message>
+  <wsdl:message name="consultarHistoricoBatalhasResponse">
+    <wsdl:part name="consultarHistoricoBatalhasResponse" element="tns:consultarHistoricoBatalhasResponse"/>
+  </wsdl:message>
+  <wsdl:service name="PokemonBattleService">
+    <wsdl:port name="Application" binding="tns:Application">
+      <wsdlsoap11:address location="http://localhost:8000/"/>
+    </wsdl:port>
+  </wsdl:service>
+  <wsdl:portType name="Application">
+    <wsdl:operation name="consultarPokemon" parameterOrder="consultarPokemon">
+      <wsdl:input name="consultarPokemon" message="tns:consultarPokemon"/>
+      <wsdl:output name="consultarPokemonResponse" message="tns:consultarPokemonResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="consultarPokemonPorNome" parameterOrder="consultarPokemonPorNome">
+      <wsdl:input name="consultarPokemonPorNome" message="tns:consultarPokemonPorNome"/>
+      <wsdl:output name="consultarPokemonPorNomeResponse" message="tns:consultarPokemonPorNomeResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="listarPokemons" parameterOrder="listarPokemons">
+      <wsdl:input name="listarPokemons" message="tns:listarPokemons"/>
+      <wsdl:output name="listarPokemonsResponse" message="tns:listarPokemonsResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="simularBatalha" parameterOrder="simularBatalha">
+      <wsdl:input name="simularBatalha" message="tns:simularBatalha"/>
+      <wsdl:output name="simularBatalhaResponse" message="tns:simularBatalhaResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="consultarRanking" parameterOrder="consultarRanking">
+      <wsdl:input name="consultarRanking" message="tns:consultarRanking"/>
+      <wsdl:output name="consultarRankingResponse" message="tns:consultarRankingResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="consultarHistoricoBatalhas" parameterOrder="consultarHistoricoBatalhas">
+      <wsdl:input name="consultarHistoricoBatalhas" message="tns:consultarHistoricoBatalhas"/>
+      <wsdl:output name="consultarHistoricoBatalhasResponse" message="tns:consultarHistoricoBatalhasResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Application" type="tns:Application">
+    <wsdlsoap11:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="consultarPokemon">
+      <wsdlsoap11:operation soapAction="consultarPokemon" style="document"/>
+      <wsdl:input name="consultarPokemon">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consultarPokemonResponse">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consultarPokemonPorNome">
+      <wsdlsoap11:operation soapAction="consultarPokemonPorNome" style="document"/>
+      <wsdl:input name="consultarPokemonPorNome">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consultarPokemonPorNomeResponse">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listarPokemons">
+      <wsdlsoap11:operation soapAction="listarPokemons" style="document"/>
+      <wsdl:input name="listarPokemons">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="listarPokemonsResponse">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="simularBatalha">
+      <wsdlsoap11:operation soapAction="simularBatalha" style="document"/>
+      <wsdl:input name="simularBatalha">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="simularBatalhaResponse">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consultarRanking">
+      <wsdlsoap11:operation soapAction="consultarRanking" style="document"/>
+      <wsdl:input name="consultarRanking">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consultarRankingResponse">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consultarHistoricoBatalhas">
+      <wsdlsoap11:operation soapAction="consultarHistoricoBatalhas" style="document"/>
+      <wsdl:input name="consultarHistoricoBatalhas">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consultarHistoricoBatalhasResponse">
+        <wsdlsoap11:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://localhost:8000/</con:endpoint></con:endpoints><con:operation id="41975d7c-6712-4849-84c5-fbe7bce8f448" isOneWay="false" action="consultarHistoricoBatalhas" name="consultarHistoricoBatalhas" bindingOperationName="consultarHistoricoBatalhas" type="Request-Response" outputName="consultarHistoricoBatalhasResponse" inputName="consultarHistoricoBatalhas" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="8c1a108b-8e57-4d22-955d-45b7b4a76e5c" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8000/</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pok="pokemon.battle.center">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <pok:consultarHistoricoBatalhas/>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="consultarHistoricoBatalhas"/></con:call></con:operation><con:operation id="70f30cc7-8373-4ab5-8f4f-9b2a2c3e57d9" isOneWay="false" action="consultarPokemon" name="consultarPokemon" bindingOperationName="consultarPokemon" type="Request-Response" outputName="consultarPokemonResponse" inputName="consultarPokemon" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="6f474a80-6596-40e8-b37f-e203f4b0e238" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8000/</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pok="pokemon.battle.center">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <pok:consultarPokemon>\r
+         <!--Optional:-->\r
+         <pok:pokemon_id>9999</pok:pokemon_id>\r
+      </pok:consultarPokemon>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="consultarPokemon"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="dd48acc8-c045-4ad5-9814-f82e63268a25" isOneWay="false" action="consultarPokemonPorNome" name="consultarPokemonPorNome" bindingOperationName="consultarPokemonPorNome" type="Request-Response" outputName="consultarPokemonPorNomeResponse" inputName="consultarPokemonPorNome" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="2b862795-b02c-4591-b8f2-f8dd7497473e" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8000/</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pok="pokemon.battle.center">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <pok:consultarPokemonPorNome>\r
+         <!--Optional:-->\r
+         <pok:nome>?</pok:nome>\r
+      </pok:consultarPokemonPorNome>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="consultarPokemonPorNome"/></con:call></con:operation><con:operation id="6a7d08f8-6c84-4dbe-8605-cfdd747f6f6f" isOneWay="false" action="consultarRanking" name="consultarRanking" bindingOperationName="consultarRanking" type="Request-Response" outputName="consultarRankingResponse" inputName="consultarRanking" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="f6670385-7bd8-4c14-a351-94c251840fd5" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8000/</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pok="pokemon.battle.center">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <pok:consultarRanking/>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="consultarRanking"/></con:call></con:operation><con:operation id="d516a235-d8f9-498f-a731-03621aecd0f1" isOneWay="false" action="listarPokemons" name="listarPokemons" bindingOperationName="listarPokemons" type="Request-Response" outputName="listarPokemonsResponse" inputName="listarPokemons" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="5a304c6c-3205-4e12-89c7-a8be71395711" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8000/</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pok="pokemon.battle.center">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <pok:listarPokemons/>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="listarPokemons"/></con:call></con:operation><con:operation id="8bc8b7d4-c85e-41b5-9924-52e66551afde" isOneWay="false" action="simularBatalha" name="simularBatalha" bindingOperationName="simularBatalha" type="Request-Response" outputName="simularBatalhaResponse" inputName="simularBatalha" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="c238ad86-287c-4f1e-b3c6-90f56eff21fc" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8000/</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pok="pokemon.battle.center">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <pok:simularBatalha>\r
+         <!--Optional:-->\r
+         <pok:pokemon1_id>1</pok:pokemon1_id>\r
+         <!--Optional:-->\r
+         <pok:pokemon2_id>4</pok:pokemon2_id>\r
+      </pok:simularBatalha>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="simularBatalha"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>

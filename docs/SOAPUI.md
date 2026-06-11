@@ -66,7 +66,7 @@ Isso demonstra o cliente Java consumindo o mesmo WSDL testado no SoapUI.
 2. **Export Project** ou **Generate Documentation**
 3. Salve em `docs/soapui/` como evidência da entrega
 
-### Evidências recomendadas para o professor
+### Evidências dos Testes
 
 - [ ] Screenshot do WSDL importado no SoapUI
 - [ ] Screenshot de `consultarPokemon` com resposta 200

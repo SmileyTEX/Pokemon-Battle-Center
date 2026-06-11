@@ -23,4 +23,9 @@ export interface WsMessage {
   type: string;
   message?: string;
   batalha?: Batalha;
+  codigo?: string;
+  jogadores?: number;
+  prontos?: number;
+  total?: number;
+  status?: string;
 }

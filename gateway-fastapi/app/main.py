@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -14,6 +15,7 @@ from app.soap_client import (
   resolve_java_executable,
   validate_java_client,
 )
+from app.matchmaking import matchmaking
 from app.websocket_manager import manager
 
 load_dotenv()
@@ -181,10 +183,56 @@ async def websocket_endpoint(websocket: WebSocket):
   await manager.connect(websocket)
   try:
     while True:
-      data = await websocket.receive_text()
-      logger.info("Mensagem WebSocket recebida: %s", data)
-      await manager.send_personal(
-        websocket, {"type": "echo", "message": f"Recebido: {data}"}
-      )
+      raw = await websocket.receive_text()
+      logger.info("Mensagem WebSocket recebida: %s", raw)
+
+      try:
+        msg = json.loads(raw)
+      except json.JSONDecodeError:
+        await manager.send_personal(
+          websocket, {"type": "echo", "message": f"Recebido: {raw}"}
+        )
+        continue
+
+      action = msg.get("action")
+      resposta = None
+
+      if action == "criar_sala":
+        resposta = await matchmaking.criar_sala(websocket)
+      elif action == "entrar_sala":
+        resposta = await matchmaking.entrar_sala(websocket, msg.get("codigo", ""))
+      elif action == "escolher_pokemon":
+        resposta = await matchmaking.escolher_pokemon(websocket, int(msg.get("pokemon_id", 0)))
+      elif action == "pronto":
+        resposta = await matchmaking.marcar_pronto(websocket)
+        if resposta and resposta.get("type") == "iniciar_batalha":
+          sala = resposta["sala"]
+          j1, j2 = sala.jogadores[0], sala.jogadores[1]
+          try:
+            resultado = get_soap_client().simular_batalha(j1.pokemon_id, j2.pokemon_id)
+            payload = {
+              "type": "batalha_pvp",
+              "codigo": sala.codigo,
+              "batalha": resultado,
+              "message": resultado.get("detalhes", "Batalha PvP concluída!"),
+            }
+            await matchmaking._broadcast_sala(sala, payload)
+            await manager.broadcast(payload)
+            sala.status = "finalizada"
+          except Exception as e:
+            await matchmaking._broadcast_sala(
+              sala, {"type": "erro", "message": str(e)}
+            )
+          continue
+      elif action == "sair_sala":
+        await matchmaking.desconectar(websocket)
+        resposta = {"type": "ok", "message": "Você saiu da sala."}
+      else:
+        resposta = {"type": "erro", "message": f"Ação desconhecida: {action}"}
+
+      if resposta and resposta.get("type") != "iniciar_batalha":
+        await manager.send_personal(websocket, resposta)
+
   except WebSocketDisconnect:
+    await matchmaking.desconectar(websocket)
     manager.disconnect(websocket)

@@ -1,5 +1,5 @@
 import { Injectable, OnDestroy, signal } from '@angular/core';
-import { environment } from '../../environments/environment';
+import { wsBaseUrl } from '../../environments/environment';
 import { Batalha, WsMessage } from '../models/pokemon.model';
 
 @Injectable({ providedIn: 'root' })
@@ -22,7 +22,7 @@ export class WebsocketService implements OnDestroy {
   connect(): void {
     if (this.socket?.readyState === WebSocket.OPEN) return;
 
-    this.socket = new WebSocket(environment.wsUrl);
+    this.socket = new WebSocket(wsBaseUrl());
 
     this.socket.onopen = () => {
       this.connected.set(true);

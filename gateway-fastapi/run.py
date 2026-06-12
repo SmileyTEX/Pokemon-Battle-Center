@@ -1,5 +1,9 @@
+import os
+
 import uvicorn
 
 if __name__ == "__main__":
-  # reload=False evita travamentos no Windows com múltiplos processos na porta 5000
-  uvicorn.run("app.main:app", host="127.0.0.1", port=5000, reload=False)
+  host = os.getenv("GATEWAY_HOST", "0.0.0.0")
+  port = int(os.getenv("GATEWAY_PORT", "5000"))
+  # 0.0.0.0 permite acesso de outros PCs na mesma rede/VPN
+  uvicorn.run("app.main:app", host=host, port=port, reload=False)
